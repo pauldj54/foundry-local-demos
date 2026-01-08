@@ -1,0 +1,26 @@
+### Variables
+@hostname = localhost
+@port = 5272
+@endpoint = v1/chat/completions
+
+### Smoke Test: Basic Health Check
+# We set max_tokens to 50 for a quick response.
+POST http://{{hostname}}:{{port}}/{{endpoint}}
+Content-Type: application/json
+
+{
+  "model": "phi-4-mini-instruct-openvino-gpu:2",
+  "messages": [
+    {
+      "role": "system",
+      "content": "You are a helpful assistant."
+    },
+    {
+      "role": "user",
+      "content": "Reply with 'System Operational' if you can hear me."
+    }
+  ],
+  "temperature": 0.7,
+  "max_tokens": 50,
+  "stream": false
+}
